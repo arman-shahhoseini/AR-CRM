@@ -116,7 +116,7 @@ async function run() {
   const wfList = await anon.automation.list(ctxPub);
   const wf0 = Array.isArray(wfList) ? wfList[0] : null;
   if (wf0) {
-    const fullWf = await check("automation.get", () => anon.automation.get({ ...ctxPub, id: wf0.id }));
+    const fullWf = await check("automation.get", () => anon.automation.get({ ...ctxPub, workflowId: wf0.id }));
     if (fullWf) {
       await check("automation.runTest trace", () => anon.automation.runTest({ ...ctxPub, workflowId: fullWf.id } as never));
     }
